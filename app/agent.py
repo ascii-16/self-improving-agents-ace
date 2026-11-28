@@ -13,9 +13,11 @@ class Agent:
         self.messages = [
             {"role": "system", "content": SYSTEM_PROMPT}
         ]
+        self.last_execution_id = None
 
     def run(self, user_input: str, task_id: str | None = None):
         execution_id = str(uuid4())
+        self.last_execution_id = execution_id
 
         context = {
             "execution_id": execution_id,
@@ -60,12 +62,15 @@ class Agent:
                     return output
 
                 for tool_call in message.tool_calls:
+                    tool_call_id = str(uuid4())
+
                     name = tool_call.function.name
                     arguments = tool_call.function.arguments
 
                     record({
                         **context,
                         "event": "tool_called",
+                        "tool_call_id": tool_call_id,
                         "tool": name,
                         "arguments": arguments,
                         "iteration": iteration,
@@ -83,6 +88,7 @@ class Agent:
                         **context,
                         "event": "tool_completed",
                         "tool": name,
+                        "tool_call_id": tool_call_id,
                         "arguments": arguments,
                         "result": result,
                         "iteration": iteration,

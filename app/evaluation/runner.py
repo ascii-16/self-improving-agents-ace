@@ -81,6 +81,10 @@ def run_benchmarks(
 
         result["duration_seconds"] = round(duration, 2)
 
+        # Attach benchmark identity to the evaluation result
+        result["task_id"] = task["id"]
+        result["execution_id"] = agent.last_execution_id
+
         results.append(result)
 
         print(
