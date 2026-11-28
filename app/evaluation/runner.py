@@ -55,7 +55,10 @@ def run_benchmarks(
         agent = Agent()
 
         try:
-            output = agent.run(task["input"])
+            output = agent.run(
+                task["input"],
+                task_id=task["id"],
+            )
         except Exception as exc:
             output = ""
             print(f"Execution error: {exc}")
