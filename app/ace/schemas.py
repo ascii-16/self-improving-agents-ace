@@ -36,3 +36,28 @@ class Experience(BaseModel):
     ] = "unknown"
 
     observations: list[str] = Field(default_factory=list)
+
+
+class LessonProposal(BaseModel):
+    proposal_id: str
+    category: Literal[
+        "tool_usage",
+        "reasoning_strategy",
+        "workflow",
+        "failure_prevention",
+        "verification",
+    ]
+
+    title: str
+    lesson: str
+    when_to_apply: list[str] = Field(default_factory=list)
+
+    evidence_execution_ids: list[str]
+    evidence_task_ids: list[str] = Field(default_factory=list)
+
+    observed_pattern: str
+    rationale: str
+
+
+class GeneratorOutput(BaseModel):
+    proposals: list[LessonProposal]
