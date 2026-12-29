@@ -91,6 +91,7 @@ class Generator:
                 },
             ],
             format=GeneratorOutput.model_json_schema(),
+            think=False,
         )
 
         content = response.message.content or ""

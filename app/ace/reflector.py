@@ -68,8 +68,10 @@ Rules:
 - Do not accept a proposal merely because its cited executions succeeded.
 - Be critical, but do not reject useful lessons simply because the dataset is small.
 - Use low generalizability when evidence is limited.
-- If revising, provide revised_title and revised_lesson.
+- Use the revise verdict only when both revised_title and revised_lesson are
+  provided; otherwise reject the proposal.
 - If merging, identify the other proposal IDs.
+- Keep each rationale concise (one or two sentences).
 - Return only JSON matching the supplied schema.
 """
 
@@ -94,7 +96,6 @@ class Reflector:
                     {
                         "tool": tool.tool,
                         "arguments": tool.arguments,
-                        "result": tool.result,
                         "failed": tool.failed,
                     }
                     for tool in exp.tools_used
@@ -169,6 +170,7 @@ class Reflector:
                 },
             ],
             format=ReflectorOutput.model_json_schema(),
+            think=False,
         )
 
         content = response.message.content or ""

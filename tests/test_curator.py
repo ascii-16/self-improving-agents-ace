@@ -82,6 +82,23 @@ def test_curator_skips_rejected_or_invalid_evidence_proposals(tmp_path):
     assert result.playbook_size == 0
 
 
+def test_curator_reports_revise_verdict_without_revised_content(tmp_path):
+    curator = Curator(tmp_path / "ace_playbook.json")
+    result = curator.curate(
+        GeneratorOutput(proposals=[make_proposal()]),
+        ReflectorOutput(reviews=[make_review(verdict="revise")]),
+        [Experience(
+            execution_id="exec-1",
+            task_id="know_01",
+            task_input="Question",
+        )],
+    )
+
+    assert result.skipped == ["p1"]
+    assert "revised title and lesson" in result.skipped_reasons["p1"]
+    assert result.playbook_size == 0
+
+
 def test_curator_uses_reflector_revision_and_is_idempotent(tmp_path):
     playbook_path = tmp_path / "ace_playbook.json"
     curator = Curator(playbook_path)

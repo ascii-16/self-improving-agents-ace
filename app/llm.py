@@ -16,6 +16,7 @@ class OllamaClient:
         messages: list,
         tools: list | None = None,
         format: str | dict | None = None,
+        think: bool | str | None = None,
     ):
         kwargs = {
             "model": self.model,
@@ -29,5 +30,8 @@ class OllamaClient:
 
         if format is not None:
             kwargs["format"] = format
+
+        if think is not None:
+            kwargs["think"] = think
 
         return self.client.chat(**kwargs)

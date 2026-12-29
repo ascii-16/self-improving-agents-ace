@@ -73,14 +73,21 @@ class Curator:
         added = []
         updated = []
         skipped = []
+        skipped_reasons = {}
 
         for proposal_id, proposal in proposal_by_id.items():
             review = review_by_id[proposal_id]
             if review.verdict not in {"accept", "revise"}:
                 skipped.append(proposal_id)
+                skipped_reasons[proposal_id] = (
+                    f"Reflector verdict was {review.verdict!r}."
+                )
                 continue
             if not review.evidence_valid:
                 skipped.append(proposal_id)
+                skipped_reasons[proposal_id] = (
+                    "Reflector marked the evidence invalid."
+                )
                 continue
 
             evidence_ids = set(proposal.evidence_execution_ids)
@@ -99,10 +106,12 @@ class Curator:
                 title = (review.revised_title or "").strip()
                 content = (review.revised_lesson or "").strip()
                 if not title or not content:
-                    raise ValueError(
-                        f"Revised proposal {proposal_id} requires a revised "
-                        "title and lesson."
+                    skipped.append(proposal_id)
+                    skipped_reasons[proposal_id] = (
+                        "Reflector returned a revise verdict without both "
+                        "a revised title and lesson."
                     )
+                    continue
             else:
                 title = proposal.title
                 content = proposal.lesson
@@ -148,5 +157,6 @@ class Curator:
             added=added,
             updated=updated,
             skipped=skipped,
+            skipped_reasons=skipped_reasons,
             playbook_size=len(playbook),
         )

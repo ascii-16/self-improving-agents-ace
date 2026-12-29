@@ -119,4 +119,5 @@ class CuratorResult(BaseModel):
     added: list[str] = Field(default_factory=list)
     updated: list[str] = Field(default_factory=list)
     skipped: list[str] = Field(default_factory=list)
+    skipped_reasons: dict[str, str] = Field(default_factory=dict)
     playbook_size: int

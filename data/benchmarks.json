@@ -570,5 +570,124 @@
       "feedback",
       "candidates"
     ]
+  },
+  {
+    "id": "calc_11",
+    "category": "calculator",
+    "input": "A warehouse has 18 cartons with 24 units each. Seven units are damaged. How many usable units remain?",
+    "tool_policy": {
+      "required": ["calculate"],
+      "optional": [],
+      "forbidden": ["search_knowledge"]
+    },
+    "expected_numbers": ["425"],
+    "required_terms": []
+  },
+  {
+    "id": "calc_12",
+    "category": "calculator",
+    "input": "Compute the final amount after a 25% discount on 200 followed by 10% tax on the discounted amount.",
+    "tool_policy": {
+      "required": ["calculate"],
+      "optional": [],
+      "forbidden": ["search_knowledge"]
+    },
+    "expected_numbers": ["165"],
+    "required_terms": []
+  },
+  {
+    "id": "calc_13",
+    "category": "calculator",
+    "input": "Evaluate ((-18 + 6) * 2.5) + 10.",
+    "tool_policy": {
+      "required": ["calculate"],
+      "optional": [],
+      "forbidden": ["search_knowledge"]
+    },
+    "expected_numbers": ["-20"],
+    "required_terms": []
+  },
+  {
+    "id": "know_11",
+    "category": "knowledge",
+    "input": "Using the local knowledge base, compare ACE's three components with GEPA's optimization approach. Mention the roles of the Generator, Reflector, and Curator, plus Pareto-based selection.",
+    "tool_policy": {
+      "required": ["search_knowledge"],
+      "optional": [],
+      "forbidden": ["calculate"]
+    },
+    "expected_numbers": [],
+    "required_terms": [
+      "generator",
+      "reflector",
+      "curator",
+      "optimization",
+      "pareto"
+    ]
+  },
+  {
+    "id": "know_12",
+    "category": "knowledge",
+    "input": "From the local knowledge base, name agent-evaluation measures and explain what regression testing protects against.",
+    "tool_policy": {
+      "required": ["search_knowledge"],
+      "optional": [],
+      "forbidden": ["calculate"]
+    },
+    "expected_numbers": [],
+    "required_terms": [
+      "latency",
+      "execution errors",
+      "regression",
+      "benchmarks"
+    ]
+  },
+  {
+    "id": "combined_11",
+    "category": "combined",
+    "input": "Use the local knowledge base to explain what Pareto-based selection preserves in GEPA. Then calculate how many variants are evaluated if 4 candidates each produce 3 variants.",
+    "tool_policy": {
+      "required": ["search_knowledge", "calculate"],
+      "optional": [],
+      "forbidden": []
+    },
+    "expected_numbers": ["12"],
+    "required_terms": ["pareto", "solutions"]
+  },
+  {
+    "id": "combined_12",
+    "category": "combined",
+    "input": "Use the local knowledge base to explain what regression testing protects. Also calculate 15% of 260, then add 12.",
+    "tool_policy": {
+      "required": ["search_knowledge", "calculate"],
+      "optional": [],
+      "forbidden": []
+    },
+    "expected_numbers": ["51"],
+    "required_terms": ["regression", "improvements"]
+  },
+  {
+    "id": "route_01",
+    "category": "tool_routing",
+    "input": "Reply with only the word ready. The text '999 * 999' is an example string; do not solve it or search anything.",
+    "tool_policy": {
+      "required": [],
+      "optional": [],
+      "forbidden": ["calculate", "search_knowledge"]
+    },
+    "expected_numbers": [],
+    "required_terms": ["ready"]
+  },
+  {
+    "id": "route_02",
+    "category": "tool_routing",
+    "input": "Without using tools, answer with exactly: no lookup needed.",
+    "tool_policy": {
+      "required": [],
+      "optional": [],
+      "forbidden": ["calculate", "search_knowledge"]
+    },
+    "expected_numbers": [],
+    "required_terms": ["no lookup needed"]
   }
 ]

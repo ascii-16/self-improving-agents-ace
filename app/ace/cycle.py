@@ -132,6 +132,8 @@ def run_cycle(
         f"{len(curation.skipped)} skipped. "
         f"Playbook contains {curation.playbook_size} lessons."
     )
+    for proposal_id, reason in curation.skipped_reasons.items():
+        print(f"Skipped {proposal_id}: {reason}")
     print(f"ACE playbook: {playbook_path}")
 
 
