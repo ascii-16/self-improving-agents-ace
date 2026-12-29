@@ -2,10 +2,12 @@
 import ast
 import operator
 import json
+import re
 from pathlib import Path
 
 
 DATA_PATH = Path("data/knowledge.json")
+ACE_PLAYBOOK_PATH = Path("data/ace_playbook.json")
 
 OPERATORS = {
     ast.Add: operator.add,
@@ -56,6 +58,10 @@ def search_knowledge(query: str):
     """Search local knowledge documents."""
 
     documents = json.loads(DATA_PATH.read_text())
+    if ACE_PLAYBOOK_PATH.exists():
+        documents.extend(
+            json.loads(ACE_PLAYBOOK_PATH.read_text())
+        )
 
     query_words = set(query.lower().split())
     results = []
@@ -79,6 +85,47 @@ def search_knowledge(query: str):
     results.sort(key=lambda x: x["score"], reverse=True)
 
     return {"results": results[:5]}
+
+
+def get_explicitly_forbidden_tools(user_input: str) -> set[str]:
+    """Identify tools explicitly ruled out by the user's current request."""
+    forbidden = set()
+    text = user_input.lower()
+
+    if (
+        re.search(
+            r"\b(?:do not|don't|never)\s+(?:use|call|invoke)\s+"
+            r"(?:any\s+)?tools?\b",
+            text,
+        )
+        or re.search(r"\bwithout\s+(?:using\s+)?tools?\b", text)
+        or re.search(r"\bno\s+(?:external\s+)?tools?\b", text)
+    ):
+        return set(TOOL_REGISTRY)
+
+    if re.search(
+        r"\b(?:do not|don't|never)\s+"
+        r"(?:calculate|compute|solve|work\s+out)\b",
+        text,
+    ):
+        forbidden.add("calculate")
+
+    direct_search_prohibition = re.search(
+        r"\b(?:do not|don't|never)\s+"
+        r"(?:search|look\s+up|lookup|retrieve)\b",
+        text,
+    )
+    coordinated_search_prohibition = re.search(
+        r"\b(?:do not|don't|never)\s+"
+        r"(?:calculate|compute|solve|work\s+out)\b"
+        r"[^.!?;]{0,100}\bor\s+"
+        r"(?:search|look\s+up|lookup|retrieve)\b",
+        text,
+    )
+    if direct_search_prohibition or coordinated_search_prohibition:
+        forbidden.add("search_knowledge")
+
+    return forbidden
 
 
 TOOL_SCHEMAS = [

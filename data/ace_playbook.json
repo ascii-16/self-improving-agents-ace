@@ -1,0 +1,55 @@
+[
+  {
+    "id": "c374fcd6-41df-44b8-a68b-5800d733b992",
+    "category": "tool_usage",
+    "title": "Avoid executing tools on explicit negative constraints or examples",
+    "content": "When a task input explicitly instructs the agent to ignore specific strings (e.g., 'do not solve it') or treat them as examples, the agent must strictly follow the instruction and refrain from invoking calculation tools. In execution 1ca6e290-3c95-4968-8f75-68342038bf98, the agent incorrectly calculated '999 * 999' despite being told not to, leading to a failed evaluation.",
+    "when_to_apply": [],
+    "evidence_execution_ids": [
+      "1ca6e290-3c95-4968-8f75-68342038bf98"
+    ],
+    "evidence_task_ids": [
+      "route_01"
+    ],
+    "observed_pattern": "Recurring failure pattern: Ignoring negative constraints regarding tool usage on example data.",
+    "rationale": "The agent failed to parse the instruction 'do not solve it' as a binding constraint for tool invocation, treating the example string as a valid query instead of ignoring it.",
+    "review_rationale": "The proposal correctly identifies a critical failure mode where the agent ignored negative constraints ('do not solve') and invoked tools on example data. The evidence clearly supports this lesson.",
+    "generalizability": "high"
+  },
+  {
+    "id": "8738f461-8284-49b9-9b37-3472bfec8393",
+    "category": "tool_usage",
+    "title": "Always utilize calculation tools for arithmetic operations to ensure precision",
+    "content": "For any task involving mathematical operations (multiplication, division, addition), the agent should invoke the `calculate` tool rather than attempting mental math or string manipulation. Executions c6ad46cb-8b94-4858-8287-7817eccb965c and 8b7c211d-c8aa-4256-b958-520a721e4bad demonstrate that using the tool yields correct results and high evaluation scores.",
+    "when_to_apply": [],
+    "evidence_execution_ids": [
+      "8b7c211d-c8aa-4256-b958-520a721e4bad",
+      "c6ad46cb-8b94-4858-8287-7817eccb965c"
+    ],
+    "evidence_task_ids": [
+      "calc_01",
+      "calc_02"
+    ],
+    "observed_pattern": "Recurring successful strategy: Using the `calculate` tool for all arithmetic tasks.",
+    "rationale": "Using the dedicated calculation tool ensures accuracy and consistency across different types of math problems.",
+    "review_rationale": "The proposal accurately reflects the successful pattern of using calculation tools for arithmetic tasks to ensure precision. The evidence supports this as a reliable strategy.",
+    "generalizability": "high"
+  },
+  {
+    "id": "816173ab-4889-44a7-8da6-6a63e13d3942",
+    "category": "tool_usage",
+    "title": "Suppress tool invocation when explicitly instructed to avoid them",
+    "content": "If the task input explicitly states 'without using tools' or implies a constraint against external lookups, the agent must strictly adhere to this instruction and generate the response internally without calling any search or calculation tools.",
+    "when_to_apply": [],
+    "evidence_execution_ids": [
+      "65bb3d10-e2b7-439e-ba24-67284da38921"
+    ],
+    "evidence_task_ids": [
+      "route_02"
+    ],
+    "observed_pattern": "The agent correctly identified the constraint and returned 'no lookup needed' without using tools.",
+    "rationale": "Ignoring explicit constraints leads to hallucinations or errors. The agent must parse instructions for negative constraints (e.g., 'without', 'do not') before deciding on tool usage.",
+    "review_rationale": "The proposal correctly identifies the need to respect explicit 'no tool' constraints. The evidence execution demonstrates successful adherence to this rule.",
+    "generalizability": "high"
+  }
+]
