@@ -61,3 +61,35 @@ class LessonProposal(BaseModel):
 
 class GeneratorOutput(BaseModel):
     proposals: list[LessonProposal]
+
+
+class ProposalReview(BaseModel):
+    proposal_id: str
+
+    verdict: Literal[
+        "accept",
+        "revise",
+        "reject",
+        "merge",
+    ]
+
+    evidence_valid: bool
+
+    generalizability: Literal[
+        "high",
+        "medium",
+        "low",
+    ]
+
+    issues: list[str] = Field(default_factory=list)
+
+    revised_title: str | None = None
+    revised_lesson: str | None = None
+
+    merge_with: list[str] = Field(default_factory=list)
+
+    rationale: str
+
+
+class ReflectorOutput(BaseModel):
+    reviews: list[ProposalReview]
