@@ -6,8 +6,10 @@ from pathlib import Path
 from app.ace.curator import Curator, PLAYBOOK_PATH
 from app.ace.experience import TRACE_PATH, build_experiences
 from app.ace.generator import Generator
+from app.ace.prompt_promotion import promote_playbook_lessons
 from app.ace.reflector import Reflector
 from app.ace.schemas import Experience, GeneratorOutput
+from app.evaluation.runner import BENCHMARK_PATH
 
 
 DEFAULT_RESULTS_PATH = Path("artifacts/baseline_results.json")
@@ -60,6 +62,7 @@ def run_cycle(
     output_dir: Path = DEFAULT_OUTPUT_DIR,
     playbook_path: Path = PLAYBOOK_PATH,
     max_experiences: int = 10,
+    promote_prompt: bool = True,
 ) -> None:
     if max_experiences < 1:
         raise ValueError("--max-experiences must be at least 1.")
@@ -136,6 +139,14 @@ def run_cycle(
         print(f"Skipped {proposal_id}: {reason}")
     print(f"ACE playbook: {playbook_path}")
 
+    if promote_prompt:
+        promote_playbook_lessons(
+            playbook_path=playbook_path,
+            benchmark_path=BENCHMARK_PATH,
+            trace_path=trace_path,
+            output_dir=output_dir,
+        )
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(
@@ -171,6 +182,11 @@ def main() -> None:
         default=10,
         help="Maximum balanced experience sample passed through the cycle.",
     )
+    parser.add_argument(
+        "--skip-prompt-promotion",
+        action="store_true",
+        help="Skip benchmark comparison and system-prompt promotion.",
+    )
     args = parser.parse_args()
 
     run_cycle(
@@ -179,6 +195,7 @@ def main() -> None:
         output_dir=args.output_dir,
         playbook_path=args.playbook,
         max_experiences=args.max_experiences,
+        promote_prompt=not args.skip_prompt_promotion,
     )
 
 

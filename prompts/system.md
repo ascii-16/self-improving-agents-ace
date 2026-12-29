@@ -19,8 +19,3 @@ You must use tool results as evidence when answering questions that require
 calculations or local knowledge.
 
 ## Lessons
-
-No globally promoted lessons yet. Lessons are added here only after
-candidate-prompt evaluation shows they improve performance without causing
-unacceptable regressions. Task-specific curated lessons may still be injected
-separately when relevant.

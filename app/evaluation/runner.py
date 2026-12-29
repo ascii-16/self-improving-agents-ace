@@ -1,4 +1,5 @@
 
+import hashlib
 import json
 import time
 
@@ -14,11 +15,14 @@ TRACE_PATH = Path("traces/executions.jsonl")
 RESULT_PATH = Path("artifacts/baseline_results.json")
 
 
-def get_new_trace_events(offset: int) -> list[dict]:
-    if not TRACE_PATH.exists():
+def get_new_trace_events(
+    offset: int,
+    trace_path: Path = TRACE_PATH,
+) -> list[dict]:
+    if not trace_path.exists():
         return []
 
-    with TRACE_PATH.open("rb") as file:
+    with trace_path.open("rb") as file:
         file.seek(offset)
         lines = file.readlines()
 
@@ -32,8 +36,11 @@ def get_new_trace_events(offset: int) -> list[dict]:
 def run_benchmarks(
     output_path: Path = RESULT_PATH,
     experiment_name: str = "baseline",
+    benchmark_path: Path = BENCHMARK_PATH,
+    trace_path: Path = TRACE_PATH,
+    system_prompt: str | None = None,
 ):
-    tasks = json.loads(BENCHMARK_PATH.read_text())
+    tasks = json.loads(benchmark_path.read_text(encoding="utf-8"))
 
     results = []
 
@@ -45,14 +52,15 @@ def run_benchmarks(
         )
 
         offset = (
-            TRACE_PATH.stat().st_size
-            if TRACE_PATH.exists()
+            trace_path.stat().st_size
+            if trace_path.exists()
             else 0
         )
 
         start = time.perf_counter()
 
-        agent = Agent()
+        agent = Agent(system_prompt=system_prompt)
+        execution_error = None
 
         try:
             output = agent.run(
@@ -61,11 +69,12 @@ def run_benchmarks(
             )
         except Exception as exc:
             output = ""
+            execution_error = f"{type(exc).__name__}: {exc}"
             print(f"Execution error: {exc}")
 
         duration = time.perf_counter() - start
 
-        events = get_new_trace_events(offset)
+        events = get_new_trace_events(offset, trace_path)
 
         actual_tools = [
             event["tool"]
@@ -84,6 +93,7 @@ def run_benchmarks(
         # Attach benchmark identity to the evaluation result
         result["task_id"] = task["id"]
         result["execution_id"] = agent.last_execution_id
+        result["execution_error"] = execution_error
 
         results.append(result)
 
@@ -97,7 +107,13 @@ def run_benchmarks(
 
     report = {
         "experiment": experiment_name,
-        "model": "qwen3.5:4b",
+        "model": agent.llm.model if results else None,
+        "benchmark": str(benchmark_path),
+        "system_prompt_sha256": (
+            hashlib.sha256(system_prompt.encode("utf-8")).hexdigest()
+            if system_prompt is not None
+            else None
+        ),
         "metrics": metrics,
         "results": results,
     }
@@ -108,7 +124,8 @@ def run_benchmarks(
     )
 
     output_path.write_text(
-        json.dumps(report, indent=2)
+        json.dumps(report, indent=2) + "\n",
+        encoding="utf-8",
     )
 
     print(f"\n========== {experiment_name.upper()} RESULTS ==========")

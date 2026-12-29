@@ -87,6 +87,11 @@ def test_run_cycle_runs_all_stages_and_writes_reports(tmp_path, monkeypatch):
     monkeypatch.setattr(cycle, "Generator", FakeGenerator)
     monkeypatch.setattr(cycle, "Reflector", FakeReflector)
     monkeypatch.setattr(cycle, "Curator", FakeCurator)
+    monkeypatch.setattr(
+        cycle,
+        "promote_playbook_lessons",
+        lambda **_kwargs: stages.append(("prompt_promotion", None)),
+    )
 
     output_dir = tmp_path / "outputs"
     cycle.run_cycle(
@@ -100,8 +105,9 @@ def test_run_cycle_runs_all_stages_and_writes_reports(tmp_path, monkeypatch):
         "generator",
         "reflector",
         "curator",
+        "prompt_promotion",
     ]
-    assert all(stage[1] == experiences for stage in stages)
+    assert all(stage[1] == experiences for stage in stages[:3])
     assert json.loads((output_dir / "generator_proposals.json").read_text()) == {
         "proposals": []
     }

@@ -2,16 +2,27 @@
 from uuid import uuid4
 
 from app.llm import OllamaClient
-from app.tools import TOOL_SCHEMAS, TOOL_REGISTRY
+from app.tools import (
+    TOOL_SCHEMAS,
+    TOOL_REGISTRY,
+    get_explicitly_forbidden_tools,
+)
 from app.trace import record
-from app.prompts import SYSTEM_PROMPT
+from app.prompts import load_system_prompt
 
 
 class Agent:
-    def __init__(self):
+    def __init__(self, system_prompt: str | None = None):
         self.llm = OllamaClient()
         self.messages = [
-            {"role": "system", "content": SYSTEM_PROMPT}
+            {
+                "role": "system",
+                "content": (
+                    system_prompt
+                    if system_prompt is not None
+                    else load_system_prompt()
+                ),
+            }
         ]
         self.last_execution_id = None
 
@@ -22,6 +33,16 @@ class Agent:
         context = {
             "execution_id": execution_id,
             "task_id": task_id,
+        }
+        forbidden_tools = get_explicitly_forbidden_tools(user_input)
+        available_tools = [
+            tool_schema
+            for tool_schema in TOOL_SCHEMAS
+            if tool_schema["function"]["name"] not in forbidden_tools
+        ]
+        available_tool_names = {
+            tool_schema["function"]["name"]
+            for tool_schema in available_tools
         }
 
         self.messages.append({
@@ -34,15 +55,17 @@ class Agent:
             "event": "task_started",
             "input": user_input,
             "model": self.llm.model,
+            "forbidden_tools": sorted(forbidden_tools),
         })
 
+        messages = self.messages
         max_iterations = 8
 
         try:
             for iteration in range(max_iterations):
                 response = self.llm.chat(
-                    messages=self.messages,
-                    tools=TOOL_SCHEMAS,
+                    messages=messages,
+                    tools=available_tools,
                 )
 
                 message = response.message
@@ -76,7 +99,9 @@ class Agent:
                         "iteration": iteration,
                     })
 
-                    if name not in TOOL_REGISTRY:
+                    if name not in available_tool_names:
+                        result = {"error": "Tool is unavailable for this request"}
+                    elif name not in TOOL_REGISTRY:
                         result = {"error": "Unknown tool"}
                     else:
                         try:
