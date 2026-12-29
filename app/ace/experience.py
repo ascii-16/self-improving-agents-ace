@@ -9,13 +9,13 @@ from app.ace.schemas import Experience, ToolInteraction
 TRACE_PATH = Path("traces/executions.jsonl")
 
 
-def load_trace_events() -> list[dict]:
-    if not TRACE_PATH.exists():
+def load_trace_events(trace_path: Path = TRACE_PATH) -> list[dict]:
+    if not trace_path.exists():
         return []
 
     events = []
 
-    with TRACE_PATH.open(encoding="utf-8") as file:
+    with trace_path.open(encoding="utf-8") as file:
         for line_number, line in enumerate(file, start=1):
             if not line.strip():
                 continue
@@ -166,9 +166,10 @@ def build_experience(
 
 def build_experiences(
     evaluations: list[dict],
+    trace_path: Path = TRACE_PATH,
 ) -> list[Experience]:
 
-    events = load_trace_events()
+    events = load_trace_events(trace_path)
     executions = group_executions(events)
 
     evaluations_by_execution = {}
