@@ -221,7 +221,7 @@
   {
     "id": "know_03",
     "category": "knowledge",
-    "input": "Explain the purpose of GEPA.",
+    "input": "What does ACE evolve from accumulated execution experience?",
     "tool_policy": {
       "required": [
         "search_knowledge"
@@ -232,15 +232,12 @@
       ]
     },
     "expected_numbers": [],
-    "required_terms": [
-      "optimization",
-      "prompts"
-    ]
+    "required_terms": ["context", "experience"]
   },
   {
     "id": "know_04",
     "category": "knowledge",
-    "input": "What is Pareto-based selection used for in GEPA?",
+    "input": "What does ACE's Curator maintain, and what does its playbook accumulate?",
     "tool_policy": {
       "required": [
         "search_knowledge"
@@ -251,10 +248,7 @@
       ]
     },
     "expected_numbers": [],
-    "required_terms": [
-      "pareto",
-      "solutions"
-    ]
+    "required_terms": ["curator", "playbook", "lessons"]
   },
   {
     "id": "know_05",
@@ -335,7 +329,7 @@
   {
     "id": "know_09",
     "category": "knowledge",
-    "input": "How does GEPA use reflective feedback?",
+    "input": "How do ACE's Generator and Reflector contribute to learning from agent runs?",
     "tool_policy": {
       "required": [
         "search_knowledge"
@@ -346,10 +340,7 @@
       ]
     },
     "expected_numbers": [],
-    "required_terms": [
-      "feedback",
-      "candidates"
-    ]
+    "required_terms": ["generator", "reflector", "experiences"]
   },
   {
     "id": "know_10",
@@ -394,7 +385,7 @@
   {
     "id": "combined_02",
     "category": "combined",
-    "input": "Explain GEPA optimization and calculate 80 percent of 150.",
+    "input": "Explain how ACE uses experience to improve its playbook, and calculate 80 percent of 150.",
     "tool_policy": {
       "required": [
         "search_knowledge",
@@ -406,10 +397,7 @@
     "expected_numbers": [
       "120"
     ],
-    "required_terms": [
-      "optimization",
-      "feedback"
-    ]
+    "required_terms": ["experience", "playbook"]
   },
   {
     "id": "combined_03",
@@ -454,7 +442,7 @@
   {
     "id": "combined_05",
     "category": "combined",
-    "input": "What is GEPA's role in prompt optimization? Calculate 250 divided by 5.",
+    "input": "Describe the Curator's role in ACE and calculate 250 divided by 5.",
     "tool_policy": {
       "required": [
         "search_knowledge",
@@ -466,10 +454,7 @@
     "expected_numbers": [
       "50"
     ],
-    "required_terms": [
-      "optimization",
-      "prompts"
-    ]
+    "required_terms": ["curator", "playbook"]
   },
   {
     "id": "combined_06",
@@ -514,7 +499,7 @@
   {
     "id": "combined_08",
     "category": "combined",
-    "input": "Describe Pareto selection in GEPA and calculate 16 multiplied by 16.",
+    "input": "Explain how the Reflector reviews lesson proposals and calculate 16 multiplied by 16.",
     "tool_policy": {
       "required": [
         "search_knowledge",
@@ -526,10 +511,7 @@
     "expected_numbers": [
       "256"
     ],
-    "required_terms": [
-      "pareto",
-      "solutions"
-    ]
+    "required_terms": ["reflector", "proposals"]
   },
   {
     "id": "combined_09",
@@ -554,7 +536,7 @@
   {
     "id": "combined_10",
     "category": "combined",
-    "input": "Explain how reflective feedback helps GEPA and calculate 125 multiplied by 8.",
+    "input": "Explain how the Generator proposes reusable ACE lessons from executions, and calculate 125 multiplied by 8.",
     "tool_policy": {
       "required": [
         "search_knowledge",
@@ -566,10 +548,7 @@
     "expected_numbers": [
       "1000"
     ],
-    "required_terms": [
-      "feedback",
-      "candidates"
-    ]
+    "required_terms": ["generator", "lessons"]
   },
   {
     "id": "calc_11",
@@ -610,7 +589,7 @@
   {
     "id": "know_11",
     "category": "knowledge",
-    "input": "Using the local knowledge base, compare ACE's three components with GEPA's optimization approach. Mention the roles of the Generator, Reflector, and Curator, plus Pareto-based selection.",
+    "input": "Using the local knowledge base, explain ACE's Generator, Reflector, and Curator roles and what the playbook stores.",
     "tool_policy": {
       "required": ["search_knowledge"],
       "optional": [],
@@ -621,8 +600,8 @@
       "generator",
       "reflector",
       "curator",
-      "optimization",
-      "pareto"
+      "playbook",
+      "strategies"
     ]
   },
   {
@@ -645,14 +624,14 @@
   {
     "id": "combined_11",
     "category": "combined",
-    "input": "Use the local knowledge base to explain what Pareto-based selection preserves in GEPA. Then calculate how many variants are evaluated if 4 candidates each produce 3 variants.",
+    "input": "Use the local knowledge base to explain what ACE's Curator maintains. Then calculate the number of approved lessons if 4 runs each yield 3 lessons.",
     "tool_policy": {
       "required": ["search_knowledge", "calculate"],
       "optional": [],
       "forbidden": []
     },
     "expected_numbers": ["12"],
-    "required_terms": ["pareto", "solutions"]
+    "required_terms": ["curator", "playbook", "lessons"]
   },
   {
     "id": "combined_12",
