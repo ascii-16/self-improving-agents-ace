@@ -6,6 +6,7 @@ from pathlib import Path
 
 
 DATA_PATH = Path("data/knowledge.json")
+ACE_PLAYBOOK_PATH = Path("data/ace_playbook.json")
 
 OPERATORS = {
     ast.Add: operator.add,
@@ -56,6 +57,10 @@ def search_knowledge(query: str):
     """Search local knowledge documents."""
 
     documents = json.loads(DATA_PATH.read_text())
+    if ACE_PLAYBOOK_PATH.exists():
+        documents.extend(
+            json.loads(ACE_PLAYBOOK_PATH.read_text())
+        )
 
     query_words = set(query.lower().split())
     results = []
